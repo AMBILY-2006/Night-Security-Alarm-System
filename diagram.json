@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "author": "Anonymous maker",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-arduino-uno", "id": "uno", "top": 0.6, "left": -0.6, "attrs": {} },
+    { "type": "wokwi-photoresistor-sensor", "id": "ldr1", "top": 224, "left": -37.6, "attrs": {} },
+    {
+      "type": "wokwi-hc-sr04",
+      "id": "ultrasonic1",
+      "top": -142.5,
+      "left": 101.5,
+      "attrs": { "distance": "19" }
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -122.4,
+      "left": 11.4,
+      "attrs": { "volume": "0.1" }
+    }
+  ],
+  "connections": [
+    [ "ldr1:VCC", "uno:5V", "red", [ "h0" ] ],
+    [ "ldr1:GND", "uno:GND.2", "black", [ "h0" ] ],
+    [ "uno:A0", "ldr1:AO", "magenta", [ "v0" ] ],
+    [ "uno:5V", "ultrasonic1:VCC", "orange", [ "v0" ] ],
+    [ "ultrasonic1:TRIG", "uno:9", "blue", [ "v0" ] ],
+    [ "ultrasonic1:ECHO", "uno:10", "violet", [ "v0" ] ],
+    [ "ultrasonic1:GND", "uno:GND.1", "black", [ "v0" ] ],
+    [ "bz1:1", "uno:GND.1", "#8f4814", [ "v0" ] ],
+    [ "bz1:2", "uno:7", "red", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
